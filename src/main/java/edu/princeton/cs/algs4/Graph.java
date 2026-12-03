@@ -42,7 +42,7 @@ import java.util.NoSuchElementException;
  *  The {@code Graph} class represents an undirected graph of vertices
  *  named 0 through <em>V</em> – 1.
  *  It supports the following two primary operations: add an edge to the graph,
- *  iterate over all of the vertices adjacent to a vertex. It also provides
+ *  iterate over all of the vertices adjacent with a given vertex. It also provides
  *  methods for returning the degree of a vertex, the number of vertices
  *  <em>V</em> in the graph, and the number of edges <em>E</em> in the graph.
  *  Parallel edges and self-loops are permitted.
@@ -130,14 +130,14 @@ public class Graph {
 
 
     /**
-     * Initializes a new graph that is a deep copy of {@code G}.
+     * Initializes a new graph that is a deep copy of {@code graph}.
      *
-     * @param  G the graph to copy
-     * @throws IllegalArgumentException if {@code G} is {@code null}
+     * @param  graph the graph to copy
+     * @throws IllegalArgumentException if {@code graph} is {@code null}
      */
-    public Graph(Graph G) {
-        this.V = G.V();
-        this.E = G.E();
+    public Graph(Graph graph) {
+        this.V = graph.V();
+        this.E = graph.E();
         if (V < 0) throw new IllegalArgumentException("Number of vertices must be non-negative");
 
         // update adjacency lists
@@ -146,10 +146,10 @@ public class Graph {
             adj[v] = new Bag<Integer>();
         }
 
-        for (int v = 0; v < G.V(); v++) {
+        for (int v = 0; v < graph.V(); v++) {
             // reverse so that adjacency list is in same order as original
             Stack<Integer> reverse = new Stack<Integer>();
-            for (int w : G.adj[v]) {
+            for (int w : graph.adj[v]) {
                 reverse.push(w);
             }
             for (int w : reverse) {
@@ -199,10 +199,10 @@ public class Graph {
 
 
     /**
-     * Returns the vertices adjacent to vertex {@code v}.
+     * Returns the vertices adjacent with vertex {@code v}.
      *
      * @param  v the vertex
-     * @return the vertices adjacent to vertex {@code v}, as an iterable
+     * @return the vertices adjacent with vertex {@code v}, as an iterable
      * @throws IllegalArgumentException unless {@code 0 <= v < V}
      */
     public Iterable<Integer> adj(int v) {
@@ -294,8 +294,8 @@ public class Graph {
      */
     public static void main(String[] args) {
         In in = new In(args[0]);
-        Graph G = new Graph(in);
-        StdOut.println(G);
+        Graph graph = new Graph(in);
+        StdOut.println(graph);
     }
 
 }
