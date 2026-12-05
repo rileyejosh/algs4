@@ -13,20 +13,25 @@ public class Percolation {
     public Percolation(int n) {
         wq = new WeightedQuickUnionUF(n*n);
         grid = new int[n][n];
+        topRow = new int[n];
         siteMap = new HashMap<>();
         int c = 1;
         for(int i = 0; i < grid.length; i++) {
             for(int j = 0; j < grid.length; j++) {
-                grid[i][j] = c++;
+
+                grid[i][j] = c;
+                if(i == 0) topRow[j] = c;
                 siteMap.put(grid[i][j], false);
-                //DEBUG: System.out.println(i + " " + j  + " " + grid[i][j]);
+                c++;
+                //DEBUG: System.out.print(grid[i][j] + "(" +  siteMap.get(grid[i][j]) + ")" + " ");
             }
+            System.out.println();
         }
     }
 
     // opens the site (row, col) if it is not open already
     public void open(int row, int col) {
-        if(!siteMap.get(grid[row-1][col-1])) siteMap.put(grid[row][col], true);
+        if(!siteMap.get(grid[row-1][col-1])) siteMap.put(grid[row-1][col-1], true);
     }
 
 
@@ -38,6 +43,11 @@ public class Percolation {
 
     // is the site (row, col) full?
     public boolean isFull(int row, int col) {
+
+        if(row - 1 < 0 || col-1 < 0 ) throw new IllegalArgumentException("args outside grid range");
+
+
+
         return false;
     }
 
@@ -53,7 +63,7 @@ public class Percolation {
     }
 
     public static void main(String[] args) {
-        Percolation p = new Percolation(3);
+        Percolation p = new Percolation(2);
 
 
     }
