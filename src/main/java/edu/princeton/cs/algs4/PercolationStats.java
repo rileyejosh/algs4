@@ -5,7 +5,7 @@ public class PercolationStats {
     private final double[] results;
     private final int T;
     private final int N;
-
+    private Percolation p;
     // perform independent trials on an n-by-n grid
     public PercolationStats(int n, int trials) {
         if (n <= 0 || trials <= 0) throw new IllegalArgumentException();
@@ -14,13 +14,12 @@ public class PercolationStats {
         results = new double[trials];
 
         for (int i = 0; i < trials; i++) {
-            Percolation p = new Percolation(n);
+            p = new Percolation(n);
             int row;
             int col;
             do {
                 row = StdRandom.uniformInt(1, n + 1);
                 col = StdRandom.uniformInt(1, n + 1);
-                //System.out.println(row + " " + col);
                 p.open(row, col);
 
             } while (!p.percolates());
@@ -58,6 +57,6 @@ public class PercolationStats {
         PercolationStats ps = new PercolationStats(n, T);
         System.out.println("mean = " + ps.mean());
         System.out.println("stddev = " + ps.stddev());
-        System.out.println("95% confidence interval = " + "[" + ps.confidenceHi() + ", " + ps.confidenceLo() + "]");
+        System.out.println("95% confidence interval = " + "[" + ps.confidenceLo() + ", " + ps.confidenceHi() + "]");
     }
 }
