@@ -15,11 +15,9 @@ public class PercolationStats {
 
         for (int i = 0; i < trials; i++) {
             p = new Percolation(n);
-            int row;
-            int col;
             do {
-                row = StdRandom.uniformInt(1, n + 1);
-                col = StdRandom.uniformInt(1, n + 1);
+                int row = StdRandom.uniformInt(1, n + 1);
+                int col = StdRandom.uniformInt(1, n + 1);
                 p.open(row, col);
 
             } while (!p.percolates());
@@ -51,10 +49,10 @@ public class PercolationStats {
     }
 
     public static void main(String[] args) {
-
-        int n = StdIn.readInt();
-        int T = StdIn.readInt();
-        PercolationStats ps = new PercolationStats(n, T);
+        int n = Integer.parseInt(args[0]);
+        int trials = Integer.parseInt(args[1]);
+        PercolationStats stats = new PercolationStats(n, trials);
+        PercolationStats ps = new PercolationStats(n, trials);
         System.out.println("mean = " + ps.mean());
         System.out.println("stddev = " + ps.stddev());
         System.out.println("95% confidence interval = " + "[" + ps.confidenceLo() + ", " + ps.confidenceHi() + "]");
