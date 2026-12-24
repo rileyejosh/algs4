@@ -5,9 +5,9 @@ import java.util.NoSuchElementException;
 
 public class Deque<Item> implements Iterable<Item> {
 
-    Node first;
-    Node last;
-    int N;
+    private Node first;
+    private Node last;
+    private int n;
 
     private class Node {
         Item item;
@@ -18,24 +18,24 @@ public class Deque<Item> implements Iterable<Item> {
 
     // construct an empty deque
     public Deque() {
-        this.N = 0;
+        this.n = 0;
 
     }
 
     // is the deque empty?
     public boolean isEmpty() {
-        return N == 0;
+        return n == 0;
     }
 
     // return the number of items on the deque
     public int size() {
-        return N;
+        return n;
     }
 
     // add the item to the front
     public void addFirst(Item item) {
         if (item == null) throw new IllegalArgumentException("value must be non null");
-        if (N == 0) {
+        if (n == 0) {
             first = new Node();
             first.item = item;
             last = first;
@@ -47,7 +47,7 @@ public class Deque<Item> implements Iterable<Item> {
             first.next = oldFirst;
             oldFirst.prev = first;
         }
-        N++;
+        n++;
 
 
     }
@@ -56,7 +56,7 @@ public class Deque<Item> implements Iterable<Item> {
     public void addLast(Item item) {
         if (item == null) throw new IllegalArgumentException("value must be non null");
 
-        if (N == 0) {
+        if (n == 0) {
             last = new Node();
             last.item = item;
             first = last;
@@ -68,7 +68,7 @@ public class Deque<Item> implements Iterable<Item> {
             oldLast.next = last;
             last.prev = oldLast;
         }
-        N++;
+        n++;
     }
 
     // remove and return the item from the front
@@ -77,7 +77,7 @@ public class Deque<Item> implements Iterable<Item> {
         if (isEmpty()) throw new NoSuchElementException();
         Item i = first.item;
         first = first.next;
-        N--;
+        n--;
         return i;
     }
 
@@ -87,7 +87,7 @@ public class Deque<Item> implements Iterable<Item> {
         Item i = last.item;
         last = last.prev;
         last.next = null;
-        N--;
+        n--;
         return i;
     }
 
