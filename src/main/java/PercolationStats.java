@@ -1,4 +1,5 @@
-package edu.princeton.cs.algs4;
+import edu.princeton.cs.algs4.StdRandom;
+import edu.princeton.cs.algs4.StdStats;
 
 public class PercolationStats {
 
@@ -6,6 +7,7 @@ public class PercolationStats {
     private final int T;
     private final int N;
     private Percolation p;
+
     // perform independent trials on an n-by-n grid
     public PercolationStats(int n, int trials) {
         if (n <= 0 || trials <= 0) throw new IllegalArgumentException();

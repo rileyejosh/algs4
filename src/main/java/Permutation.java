@@ -1,4 +1,5 @@
-package edu.princeton.cs.algs4;
+import edu.princeton.cs.algs4.StdIn;
+
 
 public class Permutation {
 

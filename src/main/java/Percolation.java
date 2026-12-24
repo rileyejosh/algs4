@@ -1,4 +1,4 @@
-package edu.princeton.cs.algs4;
+import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 
 public class Percolation {
 
@@ -18,8 +18,8 @@ public class Percolation {
         numOfOpenSites = 0;
         wq = new WeightedQuickUnionUF((N * N) + 2);
         grid = new int[n][n];
-        vTopRow = N*N;
-        vBottomRow = N*N+1;
+        vTopRow = N * N;
+        vBottomRow = N * N + 1;
         siteMap = new boolean[n * n];
         int c = 0;
         for (int i = 0; i < grid.length; i++) {
@@ -44,36 +44,36 @@ public class Percolation {
 ////        System.out.println(p.percolates()); // true
 
 
-
     }
+
     // is the site (row, col) full?
     public boolean isFull(int row, int col) {
-        if(!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
+        if (!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
         if (!isOpen(row, col)) {
             return false;
         }
-        return wq.find(vTopRow) == wq.find(grid[row-1][col-1]);
+        return wq.find(vTopRow) == wq.find(grid[row - 1][col - 1]);
 
     }
 
     // is the site (row, col) open?
     public boolean isOpen(int row, int col) {
-        if(!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
+        if (!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
         int c = grid[row - 1][col - 1];
         return siteMap[c];
     }
 
     // opens the site (row, col) if it is not open already
     public void open(int row, int col) {
-        if(!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
-        if(isOpen(row, col)) return;
+        if (!inBounds(row, col, N, N)) throw new IllegalArgumentException("args outside grid range");
+        if (isOpen(row, col)) return;
         boolean[] visited = new boolean[N * N];
 
-        if(!isOpen(row, col) && row == 1) {
-            wq.union(vTopRow, grid[row - 1][col-1]);
+        if (!isOpen(row, col) && row == 1) {
+            wq.union(vTopRow, grid[row - 1][col - 1]);
         }
-        if(!isOpen(row, col)  && row == N) {
-            wq.union(vBottomRow, grid[row - 1][col-1]);
+        if (!isOpen(row, col) && row == N) {
+            wq.union(vBottomRow, grid[row - 1][col - 1]);
         }
 
         int c = grid[row - 1][col - 1];
@@ -101,7 +101,7 @@ public class Percolation {
     private void printGrid() {
         for (int i = 0; i < grid.length; i++) {
             for (int j = 0; j < grid.length; j++) {
-                System.out.print(grid[i][j] + "(" + siteMap[grid[i][j]-1] + ")" + " ");
+                System.out.print(grid[i][j] + "(" + siteMap[grid[i][j] - 1] + ")" + " ");
             }
             System.out.println();
         }
